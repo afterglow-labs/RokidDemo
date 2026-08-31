@@ -6,7 +6,7 @@
         android:layout_height="wrap_content"
         android:padding="8dp">
 
-        <!-- 消息时间 -->
+        <!-- Message time -->
         <TextView
             android:id="@+id/tvTime"
             android:layout_width="wrap_content"
@@ -20,7 +20,7 @@
             android:textColor="#999"
             android:textSize="12sp" />
 
-        <!-- 左侧头像（可选） -->
+        <!-- Left avatar (optional) -->
         <ImageView
             android:id="@+id/ivAvatarLeft"
             android:layout_width="36dp"
@@ -30,7 +30,7 @@
             android:layout_marginEnd="8dp"
             android:src="@drawable/icon_setting" />
 
-        <!-- 右侧头像（可选） -->
+        <!-- Right avatar (optional) -->
         <ImageView
             android:id="@+id/ivAvatarRight"
             android:layout_width="36dp"
@@ -40,7 +40,7 @@
             android:layout_marginStart="8dp"
             android:src="@drawable/icon_setting" />
 
-        <!-- 气泡主体 -->
+        <!-- Message bubble -->
         <LinearLayout
             android:id="@+id/layoutBubble"
             android:layout_width="wrap_content"
@@ -52,7 +52,7 @@
             android:maxWidth="280dp"
             android:orientation="vertical"
             android:padding="12dp">
-            <!-- 文本内容 -->
+            <!-- Text content -->
             <TextView
                 android:id="@+id/tvContent"
                 android:layout_width="wrap_content"
@@ -62,7 +62,7 @@
                 android:textColor="#000000"
                 android:textSize="16sp" />
         </LinearLayout>
-        <!-- 图片内容 -->
+        <!-- Image content -->
         <ImageView
             android:id="@+id/ivImage"
             android:layout_width="180dp"

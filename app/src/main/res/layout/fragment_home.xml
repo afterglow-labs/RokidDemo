@@ -156,7 +156,7 @@
                     android:orientation="vertical">
 
 
-                    <!-- 音量、亮度调节 -->
+                    <!-- Volume and brightness controls -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -180,7 +180,7 @@
                             <TextView
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:text="音量"
+                                android:text="Volume"
                                 android:textColor="@android:color/black"
                                 android:textSize="14sp" />
 
@@ -207,7 +207,7 @@
                             <TextView
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:text="亮度"
+                                android:text="Brightness"
                                 android:textColor="@android:color/black"
                                 android:textSize="14sp" />
 
@@ -219,7 +219,7 @@
                         </com.qmuiteam.qmui.layout.QMUILinearLayout>
                     </LinearLayout>
 
-                    <!-- 功能区 -->
+                    <!-- Feature area -->
                     <GridLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -243,7 +243,7 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="当前模式"
+                                android:text="Current mode"
                                 android:textColor="#888"
                                 android:textSize="12sp"
                                 app:layout_constraintEnd_toEndOf="parent"
@@ -255,7 +255,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="8dp"
-                                android:text="拍照AI场景"
+                                android:text="Photo AI scenario"
                                 android:textColor="@android:color/black"
                                 android:textSize="16sp"
                                 app:layout_constraintStart_toStartOf="parent"
@@ -266,7 +266,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="2dp"
-                                android:text="默认AI交互场景"
+                                android:text="Default AI interaction scenario"
                                 android:textColor="#888"
                                 android:textSize="12sp"
                                 app:layout_constraintBottom_toBottomOf="parent"

@@ -5,24 +5,24 @@ package com.blue.glassesapp.common.model
  *
  * </pre>
  *
- * <p>创建人: zxh</p>
- * <p>日期: 2025/11/3</p>
+ * <p>Author: zxh</p>
+ * <p>Date: 2025/11/3</p>
  *
- * 未配对
- * 未连接
- * 已连接
- * 连接中
- * 连接失败
+ * Not paired
+ * Not connected
+ * Connected
+ * Connecting
+ * Connection failed
  */
 enum class GlassesLinkState(val value: String) {
 
-    UNPAIRED("未配对"),
-    UNCONNECTED("未连接"),
-    CONNECTED("已连接"),
-    CONNECTING("连接中..."),
-    CONNECTION_INFO("连接信息"),
+    UNPAIRED("Not paired"),
+    UNCONNECTED("Not connected"),
+    CONNECTED("Connected"),
+    CONNECTING("Connecting..."),
+    CONNECTION_INFO("Connection info"),
     CONNECT_FAILED(
-        "连接失败"
+        "Connection failed"
     );
 
     companion object {

@@ -23,8 +23,8 @@ import kotlin.collections.get
  *
  * </pre>
  *
- * <p>创建人: zxh</p>
- * <p>日期: 2025/11/7</p>
+ * <p>Author: zxh</p>
+ * <p>Date: 2025/11/7</p>
  */
 class RecordAdapter(datas: ArrayList<GlassesRecordModel>) :
     BaseAdapter<RecordAdapter.RecordVH, GlassesRecordModel>(
@@ -40,7 +40,7 @@ class RecordAdapter(datas: ArrayList<GlassesRecordModel>) :
 
     override fun loadData(holder: RecordVH, position: Int) {
         val record = mdatas[position]
-        // 方向：SEND / RECEIVE
+        // Direction: SEND / RECEIVE
         val isSend = record.direction == InteractionDirection.FROM_DEVICE.value
         holder.binding?.apply {
             tvTime.text = TimeUtils.millis2String(
@@ -50,13 +50,13 @@ class RecordAdapter(datas: ArrayList<GlassesRecordModel>) :
             if (isSend) {
                 layoutBubble.setBackgroundResource(R.drawable.bg_chat_bubble_send)
                 tvContent.setTextColor(Color.WHITE)
-                // 右对齐
+                // Align right
                 ivAvatarRight.visibility = View.VISIBLE
                 ivAvatarLeft.visibility = View.GONE
             } else {
                 layoutBubble.setBackgroundResource(R.drawable.bg_chat_bubble_receive)
                 tvContent.setTextColor(Color.BLACK)
-                // 左对齐
+                // Align left
                 ivAvatarLeft.visibility = View.VISIBLE
                 ivAvatarRight.visibility = View.GONE
             }
@@ -64,25 +64,25 @@ class RecordAdapter(datas: ArrayList<GlassesRecordModel>) :
             val isShowText = !record.message.isNullOrEmpty()
             layoutBubble.isVisible = isShowText
             tvContent.isVisible = isShowText
-            // 文本显示
+            // Text display
             if (isShowText) {
                 tvContent.text = record.message
             }
 
             val isShowImage = !record.contentImg.isNullOrEmpty()
             ivImage.isVisible = isShowImage
-            // 图片显示
+            // Image display
             if (isShowImage) {
                 Glide.with(holder.binding.root.context).load(record.contentImg)
 //                    .placeholder(R.drawable.ic_image_placeholder).error(R.drawable.ic_broken_image)
-                    // 圆角
+                    // Rounded corners
                     .transform(CenterCrop(), RoundedCorners(12)).into(ivImage)
             }
         }
     }
 
     /**
-     * 添加数据
+     * Add data
      */
     fun addData(data: GlassesRecordModel) {
         mdatas.add(0, data)
@@ -90,7 +90,7 @@ class RecordAdapter(datas: ArrayList<GlassesRecordModel>) :
     }
 
     /**
-     * 添加数据
+     * Add data
      */
     fun addDatas(data: List<GlassesRecordModel>) {
         mdatas.addAll(0, data)
@@ -98,7 +98,7 @@ class RecordAdapter(datas: ArrayList<GlassesRecordModel>) :
     }
 
     /**
-     * 清空并添加数据
+     * Clear and add data
      */
     fun setDatas(data: List<GlassesRecordModel>) {
         mdatas.clear()

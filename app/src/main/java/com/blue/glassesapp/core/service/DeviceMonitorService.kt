@@ -28,9 +28,9 @@ import org.greenrobot.eventbus.ThreadMode
 </pre> *
  *
  *
- * 创建人: zxh
+ * Author: zxh
  *
- * 日期: 2025/11/5
+ * Date: 2025/11/5
  */
 class DeviceMonitorService : Service() {
     private val TAG = this::class.java.simpleName
@@ -48,7 +48,7 @@ class DeviceMonitorService : Service() {
         super.onCreate()
         startForegroundWithNotification()
 
-        // 注册 EventBus 以接收事件
+        // Register EventBus to receive events
         if (!EventBus.getDefault().isRegistered(this)) {
             EventBus.getDefault().register(this)
         }
@@ -57,7 +57,7 @@ class DeviceMonitorService : Service() {
 
     private fun startForegroundWithNotification() {
         val channelId = "device_monitor_channel"
-        val channelName = "设备监控服务"
+        val channelName = "Device Monitor Service"
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val channel = NotificationChannel(
@@ -68,9 +68,9 @@ class DeviceMonitorService : Service() {
         }
 
         val notification =
-            NotificationCompat.Builder(this, channelId).setContentTitle("设备监控运行中")
-                .setContentText("正在监听蓝牙设备状态…")
-                .setSmallIcon(R.mipmap.ic_launcher) // 替换为你的图标
+            NotificationCompat.Builder(this, channelId).setContentTitle("Device monitoring running")
+                .setContentText("Monitoring Bluetooth device status…")
+                .setSmallIcon(R.mipmap.ic_launcher) // Replace with your icon
                 .setOngoing(true).build()
 
         startForeground(1, notification)
@@ -78,8 +78,8 @@ class DeviceMonitorService : Service() {
 
     @Subscribe(threadMode = ThreadMode.BACKGROUND)
     fun onGlassesControlEvent(event: BluetoothConnectEvent) {
-        LogUtils.d("DeviceMonitor", "收到指令: ${event.blueAction} for ${event.address}")
-        // 如果是配对页面，则不处理
+        LogUtils.d("DeviceMonitor", "Received command: ${event.blueAction} for ${event.address}")
+        // If this is the pairing page, do not handle it.
         if (!CommonModel.isInBluetoothPairingPage && event.address == CommonModel.deviceMacAddress && CommonModel.glassesInfo.glassesLinkState != GlassesLinkState.CONNECTED) {
             LogUtils.d("DeviceMonitor linkGlasses", GsonUtils.toJson(event))
             CxrUtil.initGlassesLink(application.applicationContext) {}
@@ -90,7 +90,7 @@ class DeviceMonitorService : Service() {
 
     override fun onDestroy() {
         super.onDestroy()
-        // 注册 EventBus 以接收事件
+        // Unregister EventBus
         if (EventBus.getDefault().isRegistered(this)) {
             EventBus.getDefault().unregister(this)
         }

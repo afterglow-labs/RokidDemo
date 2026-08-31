@@ -48,7 +48,7 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>(R.layout.activity_home) {
     }
 
     override fun onCreate() {
-        // 初始化 DataBinding
+        // Initialize DataBinding
         viewModel.init()
         binding.initView()
         binding.initPagers()
@@ -56,17 +56,17 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>(R.layout.activity_home) {
         if (!ServiceUtils.isServiceRunning(DeviceMonitorService::class.java)) {
             ServiceUtils.startService(DeviceMonitorService::class.java)
         }
-        // 初始化
+        // Initialize
         StepCounterHelper.init(this)
 
 
-        // 开始监听步数
+        // Start step count monitoring
         StepCounterHelper.start { stepsToday ->
-            Log.d("StepCounter", "今日步数: $stepsToday")
+            Log.d("StepCounter", "Today's steps: $stepsToday")
         }
-        // 主动获取当天步数
+        // Actively fetch today's step count
         val stepsToday = StepCounterHelper.getTodaySteps() ?: 0
-        Log.d("StepCounter", "主动获取今日步数: $stepsToday")
+        Log.d("StepCounter", "Actively fetched today's steps: $stepsToday")
 
     }
 
@@ -112,14 +112,14 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>(R.layout.activity_home) {
 
         val tabBuilder: QMUITabBuilder = tabs.tabBuilder().setGravity(Gravity.CENTER)
         tabBuilder.setDynamicChangeIconColor(true)
-        val mainTab: QMUITab = tabBuilder.setText("主页").setColorAttr(
+        val mainTab: QMUITab = tabBuilder.setText("Home").setColorAttr(
             com.qmuiteam.qmuilibrary.R.attr.qmui_config_color_blue,
             com.qmuiteam.qmuilibrary.R.attr.qmui_config_color_red
         ).build(getContext())
 
-        val historyTab: QMUITab = tabBuilder.setText("记录").build(getContext())
-        val control: QMUITab = tabBuilder.setText("遥控器").build(getContext())
-        val testTab: QMUITab = tabBuilder.setText("测试").build(getContext())
+        val historyTab: QMUITab = tabBuilder.setText("History").build(getContext())
+        val control: QMUITab = tabBuilder.setText("Remote").build(getContext())
+        val testTab: QMUITab = tabBuilder.setText("Test").build(getContext())
         tabs.addTab(mainTab)
         tabs.addTab(historyTab)
         tabs.addTab(control)
@@ -131,7 +131,7 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>(R.layout.activity_home) {
 
 
     /**
-     * 注册蓝牙广播接收
+     * Register Bluetooth broadcast receiver
      */
     fun initRegisterReceiver() {
         IntentFilter().apply {
@@ -196,22 +196,22 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>(R.layout.activity_home) {
 
     fun sendExampleMessage() {
 //         val cXRServiceBridge = CXRServiceBridge()
-        // 1. 创建 Caps 对象并填充数据
+        // 1. Create Caps object and fill data
         val args = Caps()
-        args.write("测试数据")  // 写入字符串消息
-        args.writeUInt32(5)        // 写入一个无符号32位整数参数（示例值）
+        args.write("Test data")  // Write string message
+        args.writeUInt32(5)        // Write an unsigned 32-bit integer parameter (example value)
 
-        // 2. 准备要发送的二进制数据（示例：空数据）
-        val data = byteArrayOf()  // 实际场景中替换为需要发送的数据
-        data.size      // 数据大小
+        // 2. Prepare binary data to send (example: empty data)
+        val data = byteArrayOf()  // Replace with actual data to send in real scenarios
+        data.size      // Data size
 
-        // 3. 调用 sendMessage 发送数据
+        // 3. Call sendMessage to send data
 //        val result = cXRServiceBridge.sendMessage(
-//            "your_topic",  // 消息通道名称（根据实际协议定义）
-//            args,               // 参数对象
-//            data,               // 二进制数据
-//            offset,           // 数据起始偏移量
-//            size                // 数据长度
+//            "your_topic",  // Message channel name (defined by actual protocol)
+//            args,               // Parameter object
+//            data,               // Binary data
+//            offset,           // Data start offset
+//            size                // Data length
 //        )
 //        CxrController.getInstance()
 //            .request(CxrApi.getInstance().t, "your_topic", args, object : RequestCallback {
@@ -223,7 +223,7 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>(R.layout.activity_home) {
 //                }
 //            })
 
-//        // 4. 处理发送结果
+//        // 4. Handle send result
 //        if (result == 0) {
 //            Log.d("send_message", "Send message success")
 //        } else {
@@ -291,7 +291,7 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>(R.layout.activity_home) {
 
 
     /**
-     * 显示自定义view
+     * Show custom view
      */
     fun showCustomView(text: String) {
         val customViewMap = mapOf(
@@ -319,7 +319,7 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>(R.layout.activity_home) {
             )
         )
         CxrApi.getInstance().openCustomView(Gson().toJson(customViewMap))
-        // 五秒后关闭自定义界面
+        // Close custom UI after five seconds
         MainScope().launch {
             delay(5000)
             CxrApi.getInstance().closeCustomView()

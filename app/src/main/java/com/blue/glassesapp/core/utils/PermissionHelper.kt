@@ -23,7 +23,7 @@ class PermissionHelper(
     private val onResult: (granted: Boolean, denied: List<String>) -> Unit,
 ) {
 
-    // 普通动态权限回调
+    // Regular runtime permission callback
     private val requestLauncher =
         caller.registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { permissions ->
             val denied = permissions.filterValues { !it }.keys.toList()
@@ -31,7 +31,7 @@ class PermissionHelper(
         }
 
     /**
-     * 请求普通权限 + Android 11 全存储权限（如果需要）
+     * Request regular permissions + Android 11 all-files access (if needed).
      */
     fun request(permissions: ArrayList<String>, needManageAllFiles: Boolean = false) {
         val denied = permissions.filter {
@@ -39,7 +39,7 @@ class PermissionHelper(
         }.toMutableList()
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && needManageAllFiles) {
             if (!Environment.isExternalStorageManager()) {
-                // 跳转到设置页申请 MANAGE_EXTERNAL_STORAGE
+                // Navigate to settings to request MANAGE_EXTERNAL_STORAGE
                 openAllFilesAccessSettings()
                 return
             }
@@ -53,7 +53,7 @@ class PermissionHelper(
     }
 
     /**
-     * 跳转应用设置页
+     * Navigate to app settings page
      */
     fun openAppSettings() {
         val intent = Intent(
@@ -66,7 +66,7 @@ class PermissionHelper(
     }
 
     /**
-     * 跳转到 Android 11 全部文件访问设置页
+     * Navigate to Android 11 all-files access settings page
      */
     private fun openAllFilesAccessSettings() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
@@ -76,7 +76,7 @@ class PermissionHelper(
     }
 
     /**
-     * 检查是否拥有 Android 11 全部文件访问权限
+     * Check whether Android 11 all-files access is granted
      */
     fun hasManageAllFilesPermission(): Boolean {
         return Build.VERSION.SDK_INT < Build.VERSION_CODES.R || Environment.isExternalStorageManager()

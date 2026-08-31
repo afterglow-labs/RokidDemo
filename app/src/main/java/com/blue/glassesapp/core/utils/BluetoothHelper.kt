@@ -32,8 +32,8 @@ import java.util.concurrent.ConcurrentHashMap
  *
  * </pre>
  *
- * <p>创建人: zxh</p>
- * <p>日期: 2025/9/15</p>
+ * <p>Author: zxh</p>
+ * <p>Date: 2025/9/15</p>
  */
 /**
  * Bluetooth Helper
@@ -185,11 +185,11 @@ class BluetoothHelper(
         }
 
         if (allGranted) {
-            // 权限已经全部授予，直接初始化 BluetoothManager
+            // Permissions are all granted; initialize BluetoothManager directly.
             manager = context.getSystemService(AppCompatActivity.BLUETOOTH_SERVICE) as BluetoothManager
             permissionResult.postValue(true)
         } else {
-            // 申请权限
+            // Request permissions
             context.requestPermissions(REQUIRED_PERMISSIONS, REQUEST_CODE_PERMISSIONS)
             context.registerReceiver(
                 bluetoothStateListener,
@@ -328,7 +328,7 @@ class BluetoothHelper(
                     }
                     BluetoothAdapter.STATE_ON -> {
                         bluetoothEnabled.postValue(true)
-                        permissionResult.postValue(true) // 蓝牙已开启 + 权限可用
+                        permissionResult.postValue(true) // Bluetooth is enabled + permissions available
                     }
                     BluetoothAdapter.STATE_TURNING_OFF -> {
                         initStatus.invoke(INIT_STATUS.NotStart)
@@ -336,7 +336,7 @@ class BluetoothHelper(
                     BluetoothAdapter.STATE_OFF -> {
                         initStatus.invoke(INIT_STATUS.NotStart)
                         bluetoothEnabled.postValue(false)
-                        permissionResult.postValue(false) // 蓝牙关闭时认为不可用
+                        permissionResult.postValue(false) // Treat as unavailable when Bluetooth is off
                     }
                     else -> {
                         initStatus.invoke(INIT_STATUS.NotStart)

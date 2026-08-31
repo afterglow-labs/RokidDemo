@@ -15,8 +15,8 @@ import androidx.annotation.RequiresPermission
  *
  * </pre>
  *
- * <p>创建人: zxh</p>
- * <p>日期: 2025/11/3</p>
+ * <p>Author: zxh</p>
+ * <p>Date: 2025/11/3</p>
  */
 class BluetoothConnectReceiver : BroadcastReceiver() {
     @RequiresApi(Build.VERSION_CODES.TIRAMISU)
@@ -25,7 +25,7 @@ class BluetoothConnectReceiver : BroadcastReceiver() {
         when (val action = intent.action) {
             BluetoothDevice.ACTION_ACL_CONNECTED -> {
                 val device = intent.getBluetoothDevice()
-                // 判断device是否是rokid眼镜，然后发起重连...
+                // Check whether the device is Rokid glasses, then start reconnection...
             }
         }
     }

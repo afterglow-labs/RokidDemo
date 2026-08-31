@@ -38,7 +38,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="15dp"
-            android:text="初始化ing"
+            android:text="Initializing..."
             android:textColor="@color/text_primary"
             android:textSize="27sp"
             app:layout_constraintBottom_toBottomOf="parent"
@@ -57,7 +57,7 @@
             app:layout_constraintTop_toBottomOf="@id/tv_load" />
 
         <com.qmuiteam.qmui.layout.QMUIButton
-            android:text="打开"
+            android:text="Open"
             android:id="@+id/btn_open"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"

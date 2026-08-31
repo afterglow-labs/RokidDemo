@@ -57,22 +57,22 @@ open abstract class BaseActivity<T : ViewBinding>(val contentLayoutId: Int) :
             systemUiVisibility =
                 View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or View.SYSTEM_UI_FLAG_FULLSCREEN
         }
-        //占满全屏，activity绘制将状态栏也加入绘制范围。
-        //如此即使使用BEHAVIOR_SHOW_BARS_BY_SWIPE或BEHAVIOR_SHOW_BARS_BY_TOUCH
-        //也不会因为状态栏的显示而导致activity的绘制区域出现变形
-        //使用刘海屏也需要这一句进行全屏处理
+        //Fill the full screen so activity drawing includes the status bar area.
+        //This prevents layout distortion even with BEHAVIOR_SHOW_BARS_BY_SWIPE or BEHAVIOR_SHOW_BARS_BY_TOUCH.
+        //The activity draw area will not be distorted when status bars appear.
+        //This is also required for full-screen display on notch screens.
         WindowCompat.setDecorFitsSystemWindows(window, false)
-        //隐藏状态栏和导航栏 以及交互
+        //Hide the status bar/navigation bar and configure interaction.
         WindowInsetsControllerCompat(window, window.decorView).let {
-            //隐藏状态栏和导航栏
-            //用于WindowInsetsCompat.Type.systemBars()隐藏两个系统栏
-            //用于WindowInsetsCompat.Type.statusBars()仅隐藏状态栏
-            //用于WindowInsetsCompat.Type.navigationBars()仅隐藏导航栏
+            //Hide status and navigation bars
+            //Use WindowInsetsCompat.Type.systemBars() to hide both system bars.
+            //Use WindowInsetsCompat.Type.statusBars() to hide only the status bar.
+            //Use WindowInsetsCompat.Type.navigationBars() to hide only the navigation bar.
             it.hide(WindowInsetsCompat.Type.systemBars())
-            //交互效果
-            //BEHAVIOR_SHOW_BARS_BY_SWIPE 下拉状态栏操作可能会导致activity画面变形
-            //BEHAVIOR_SHOW_BARS_BY_TOUCH 未测试到与BEHAVIOR_SHOW_BARS_BY_SWIPE的明显差异
-            //BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE 下拉或上拉的屏幕交互操作会显示状态栏和导航栏
+            //Interaction behavior
+            //With BEHAVIOR_SHOW_BARS_BY_SWIPE, pulling down the status bar may distort the activity layout.
+            //No obvious difference from BEHAVIOR_SHOW_BARS_BY_SWIPE was observed for BEHAVIOR_SHOW_BARS_BY_TOUCH.
+            //With BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE, swipe interactions can temporarily show the status and navigation bars.
             it.systemBarsBehavior =
                 WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
         }
@@ -82,7 +82,7 @@ open abstract class BaseActivity<T : ViewBinding>(val contentLayoutId: Int) :
         windowInsetsController.systemBarsBehavior =
             WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
         var lastInsets: WindowInsetsCompat? = null
-        // 设置监听器以在系统窗口插入更改时调整视图的大小。
+        // Set a listener to resize views when system window insets change.
         ViewCompat.setOnApplyWindowInsetsListener(window.decorView) { view, windowInsets ->
             // You can hide the caption bar even when the other system bars are visible.
             // To account for this, explicitly check the visibility of navigationBars()
@@ -135,15 +135,15 @@ open abstract class BaseActivity<T : ViewBinding>(val contentLayoutId: Int) :
 
 
     /**
-     * 是否可以返回
-     * 用于处理退出的一些判断提醒
+     * Whether back navigation is allowed
+     * Used for exit confirmation checks
      */
     open fun canBack(): Boolean {
         return true
     }
 
     /**
-     * 打开页面
+     * Open page
      */
     open fun openPage(cls: Class<*>, flag: Int? = null) {
         startActivity(

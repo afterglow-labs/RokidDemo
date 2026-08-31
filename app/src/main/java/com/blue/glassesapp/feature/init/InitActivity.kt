@@ -21,13 +21,13 @@ import kotlinx.coroutines.launch
  * @Date 2023/7/28 14:25
  * @Version 1.0
  *
- * 初始化
+ * Initialization
  * loading
  *
- * 异常
- * 授权
+ * Error
+ * Authorization
  *
- * 重试
+ * Retry
  */
 class InitActivity : BasePermissionActivity<ActivityInitBinding>(R.layout.activity_init) {
 
@@ -56,7 +56,7 @@ class InitActivity : BasePermissionActivity<ActivityInitBinding>(R.layout.activi
     }
 
     /**
-     * 打开主页
+     * Open home page
      */
     private fun startMainActivity() {
         runOnUiThread {

@@ -5,13 +5,13 @@ package com.blue.glassesapp.common.enums
  *
  * </pre>
  *
- * <p>创建人: zxh</p>
- * <p>日期: 2025/11/7</p>
+ * <p>Author: zxh</p>
+ * <p>Date: 2025/11/7</p>
  *
- * 业务类型
- * 1. 识别人员身份信息
+ * Business type
+ * 1. Identify personnel identity information
  */
 enum class BusinessType(val value: String, val desc: String) {
-    RECOGNIZE_PERSON_IDENTITY("RECOGNIZE_PERSON_IDENTITY", "识别人员身份信息"),
-    RECOGNIZE_PERSON_FACE("RECOGNIZE_PERSON_CHECK_FACE", "人员通行核验"),
+    RECOGNIZE_PERSON_IDENTITY("RECOGNIZE_PERSON_IDENTITY", "Identify personnel identity information"),
+    RECOGNIZE_PERSON_FACE("RECOGNIZE_PERSON_CHECK_FACE", "Personnel access verification"),
 }

@@ -16,11 +16,11 @@ object BluetoothHidManager {
     private const val TAG = "BluetoothHidManager"
 
     /** ------------------------------
-     * HID 链路状态模型
+     * HID link state model
      * ------------------------------ */
 
 
-    /** 对外暴露的 HID 状态 */
+    /** Exposed HID status */
     val hidState = HidLinkModel()
 
     var bluetoothHidDevice: BluetoothHidDevice? = null
@@ -33,7 +33,7 @@ object BluetoothHidManager {
     private var bluetoothAdapter: BluetoothAdapter? = null
 
     /**
-     * 初始化 HID
+     * Initialize HID
      */
     fun initLink(context: Context, macAddress: String) {
         val bluetoothManager =
@@ -97,7 +97,7 @@ object BluetoothHidManager {
     }
 
     /** ------------------------------
-     * HID 回调
+     * HID callback
      * ------------------------------ */
     val callback: BluetoothHidDevice.Callback = object : BluetoothHidDevice.Callback() {
 
@@ -110,7 +110,7 @@ object BluetoothHidManager {
             hidState.error = if (registered) null else "registerApp failed"
 
             if (registered) {
-                // 尝试重连
+                // Attempt reconnect
                 bluetoothDevice?.let { dev ->
                     bluetoothHidDevice?.connect(dev)
                 }
@@ -136,7 +136,7 @@ object BluetoothHidManager {
     }
 
     /**
-     * 发送按键按下
+     * Send key press
      */
     @SuppressLint("MissingPermission")
     fun sendKeyDown(id: Int, data: ByteArray): Boolean {
@@ -150,7 +150,7 @@ object BluetoothHidManager {
     }
 
     /**
-     * 发送按键抬起
+     * Send key release
      */
     @SuppressLint("MissingPermission")
     fun sendKeyUp(): Boolean {
@@ -162,11 +162,11 @@ object BluetoothHidManager {
         return false
     }
 
-    /** ByteArray 转 Hex 字符串 */
+    /** ByteArray to hex string */
     private fun ByteArray.toHexString(): String = joinToString(" ") { "%02X".format(it) }
 
     /** ----------------------------------------
-     * release() 释放资源
+     * release() releases resources
      * ---------------------------------------- */
     fun release() {
         Log.d(TAG, "Releasing HID profile...")
@@ -178,7 +178,7 @@ object BluetoothHidManager {
         bluetoothDevice = null
         isHidDeviceConnected = false
 
-        // 清空状态
+        // Clear state
         hidState.serviceConnected = false
         hidState.appRegistered = false
         hidState.deviceConnected = false

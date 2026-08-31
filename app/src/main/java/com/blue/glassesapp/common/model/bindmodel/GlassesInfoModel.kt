@@ -6,7 +6,7 @@ import com.blue.armobile.BR
 import com.blue.glassesapp.common.model.GlassesLinkState
 
 /**
- * @Description 眼睛信息
+ * @Description Glasses info
  * @Author zxh
  * @Date 2025/11/05
  * @Version 1.0
@@ -48,7 +48,7 @@ class GlassesInfoModel : BaseObservable() {
         }
 
     /**
-     * 亮度
+     * Brightness
      * 0-15
      */
     var brightness = 0
@@ -59,7 +59,7 @@ class GlassesInfoModel : BaseObservable() {
         }
 
     /**
-     * 音量
+     * Volume
      * 0-15
      */
     var volume = 0

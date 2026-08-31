@@ -22,11 +22,11 @@ import com.blue.glassesapp.feature.scanblueroorh.BluetoothScanActivity
 
 /**
  * <pre>
- * 眼镜交互记录
+ * Glasses interaction record
  * </pre>
  *
- * <p>创建人: zxh</p>
- * <p>日期: 2025/11/6</p>
+ * <p>Author: zxh</p>
+ * <p>Date: 2025/11/6</p>
  */
 class RecordFragment : BaseQMUIFragment<FragmentRecordBinding>(R.layout.fragment_record) {
     private val viewModel: HomeVm by activityViewModels {
@@ -49,7 +49,7 @@ class RecordFragment : BaseQMUIFragment<FragmentRecordBinding>(R.layout.fragment
     fun FragmentRecordBinding.initView() {
         initTopBar()
         val layoutManager = LinearLayoutManager(context)
-        layoutManager.stackFromEnd = true // ✅ 最新消息显示在底部
+        layoutManager.stackFromEnd = true // ✅ Show newest messages at the bottom
         layoutManager.reverseLayout = true
         recyclerView.layoutManager = layoutManager
         recyclerView.adapter = this@RecordFragment.viewModel.recordAdapter
@@ -63,7 +63,7 @@ class RecordFragment : BaseQMUIFragment<FragmentRecordBinding>(R.layout.fragment
         ).apply {
             setTextColor(resources.getColor(R.color.black))
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 24f)
-            // 设置字体加粗
+            // Set bold text
             setTypeface(Typeface.DEFAULT_BOLD, Typeface.BOLD)
             setTextColor(resources.getColorStateList(R.color.text_primary, null))
         }
@@ -81,7 +81,7 @@ class RecordFragment : BaseQMUIFragment<FragmentRecordBinding>(R.layout.fragment
             }
         })
 
-        topBar.addRightTextButton("添加", QMUIViewHelper.generateViewId()).apply {
+        topBar.addRightTextButton("Add", QMUIViewHelper.generateViewId()).apply {
             setTextColor(resources.getColor(R.color.text_primary))
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 18f)
         }.setOnClickListener {

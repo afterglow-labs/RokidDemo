@@ -14,9 +14,9 @@ import com.blue.glassesapp.core.utils.PermissionHelper
  * <pre>
  * </pre>
  *
- * 创建人: zxh
+ * Author: zxh
  *
- * 日期: 2024/8/22
+ * Date: 2024/8/22
  */
 abstract class BasePermissionActivity<T : ViewDataBinding>(layoutId: Int) :
     BaseActivity<T>(layoutId) {
@@ -59,10 +59,10 @@ abstract class BasePermissionActivity<T : ViewDataBinding>(layoutId: Int) :
     override fun onCreate() {
         permissionHelper = PermissionHelper(this, this) { granted, denied ->
             if (granted) {
-                // ✅ 所有权限通过后初始化
+                // ✅ Initialize after all permissions are granted
                 init()
             } else {
-                // ❌ 有权限被拒绝
+                // ❌ Some permissions were denied
                 showPermissionDeniedDialog(denied)
             }
         }
@@ -71,7 +71,7 @@ abstract class BasePermissionActivity<T : ViewDataBinding>(layoutId: Int) :
     private var hasRequestedPermissions = false
 
     /**
-     * 检测应用权限授权
+     * Check app permission grants
      */
     fun checkPermission() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
@@ -90,22 +90,22 @@ abstract class BasePermissionActivity<T : ViewDataBinding>(layoutId: Int) :
         grantResults: IntArray,
     ) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-        //授权返回
+        //Permission result callback
         if (requestCode == requestPermissionCode) {
             for (i in grantResults.indices) {
                 if (grantResults[i] != PackageManager.PERMISSION_GRANTED) {
                     if (alertDialog != null && alertDialog!!.isShowing) {
                         return
                     }
-                    alertDialog = AlertDialog.Builder(this).setTitle("系统提示")
-                        .setMessage("授权拒绝，请到权限页面授予权限！")
-                        .setPositiveButton("确定") { dialog, which -> //确定按钮的响应事件
-                            // 打开权限设置页面
+                    alertDialog = AlertDialog.Builder(this).setTitle("Permission denied")
+                        .setMessage("Permission denied. Please grant permissions in settings.")
+                        .setPositiveButton("OK") { dialog, which -> // OK button click handler
+                            // Open permission settings page
                             val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS)
                             val uri = Uri.fromParts("package", packageName, null)
                             intent.data = uri
                             startActivity(intent)
-                        }.setNegativeButton("") { dialog, which -> //确定按钮的响应事件
+                        }.setNegativeButton("") { dialog, which -> // Cancel button click handler
                             alertDialog?.dismiss()
                             alertDialog = null
                         }.show()
@@ -119,11 +119,11 @@ abstract class BasePermissionActivity<T : ViewDataBinding>(layoutId: Int) :
     abstract fun init()
 
     private fun showPermissionDeniedDialog(denied: List<String>) {
-        AlertDialog.Builder(this).setTitle("权限请求")
-            .setMessage("应用需要以下权限才能正常运行:\n${denied.joinToString("\n")}")
-            .setPositiveButton("去设置") { _, _ ->
+        AlertDialog.Builder(this).setTitle("Permission request")
+            .setMessage("The app requires the following permissions to run normally:\n${denied.joinToString("\n")}")
+            .setPositiveButton("Go to settings") { _, _ ->
                 permissionHelper.openAppSettings()
-            }.setNegativeButton("取消", null).show()
+            }.setNegativeButton("Cancel", null).show()
     }
 
 }

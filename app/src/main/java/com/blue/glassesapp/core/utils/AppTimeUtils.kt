@@ -10,7 +10,7 @@ object AppTimeUtils {
     const val FILE_DATE_FORMAT_YYYY_MM_DD_HH_MM_SS = "yyyyMMdd_HHmmss"
 
     /***
-     * 获取当前时间
+     * Get current time
      */
     fun getCurrentTime(format: String = FILE_DATE_FORMAT_YYYY_MM_DD_HH_MM_SS): String {
         return TimeUtils.millis2String(System.currentTimeMillis(), format)

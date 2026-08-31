@@ -36,8 +36,8 @@ import kotlinx.coroutines.launch
  *
  * </pre>
  *
- * <p>创建人: zxh</p>
- * <p>日期: 2025/11/5</p>
+ * <p>Author: zxh</p>
+ * <p>Date: 2025/11/5</p>
  */
 class HomeVm(val appContext: Application) : AndroidViewModel(appContext) {
     val TAG = this.javaClass.simpleName
@@ -46,7 +46,7 @@ class HomeVm(val appContext: Application) : AndroidViewModel(appContext) {
     var hidLinkModel = MutableLiveData(BluetoothHidManager.hidState)
     var recordAdapter: RecordAdapter = RecordAdapter(recordModelList)
 
-    // 当前业务类型
+    // Current business type
     var currentBusinessType: BusinessType = BusinessType.RECOGNIZE_PERSON_IDENTITY
     fun init() {
         if (CommonModel.deviceDeviceName.isNullOrEmpty()) {
@@ -59,9 +59,9 @@ class HomeVm(val appContext: Application) : AndroidViewModel(appContext) {
     }
 
     /**
-     * 连接眼镜
-     * 检查眼镜是否有已配对设备
-     * 检查设备蓝牙是否已经连接
+     * Connect glasses
+     * Check whether glasses have a paired device
+     * Check whether device Bluetooth is connected
      */
     fun linkGlasses() {
         if (glassesInfo.value?.glassesLinkState == GlassesLinkState.UNCONNECTED || glassesInfo.value?.glassesLinkState == GlassesLinkState.CONNECT_FAILED) {
@@ -80,7 +80,7 @@ class HomeVm(val appContext: Application) : AndroidViewModel(appContext) {
 
 
     /**
-     * 初始化业务场景
+     * Initialize business scenario
      */
     fun initBusiness() {
         when (currentBusinessType) {
@@ -95,9 +95,9 @@ class HomeVm(val appContext: Application) : AndroidViewModel(appContext) {
     }
 
     /**
-     * 初始化AI场景
+     * Initialize AI scenario
      *
-     * 此处模拟发起一次拍照场景
+     * Simulate starting a photo scenario here
      */
     fun initAiScene() {
         CxrApi.getInstance().setAudioStreamListener(object : AudioStreamListener {
@@ -146,7 +146,7 @@ class HomeVm(val appContext: Application) : AndroidViewModel(appContext) {
                 businessType = BusinessType.RECOGNIZE_PERSON_IDENTITY.value
                 timestamp = System.currentTimeMillis()
                 this.businessType = currentBusinessType.value
-                this.message = "模拟数据"
+                this.message = "Mock data"
             }
             writeUpdateRecord(record)
         }
@@ -154,24 +154,24 @@ class HomeVm(val appContext: Application) : AndroidViewModel(appContext) {
 
 
     /**
-     * 发送识别后内容到眼睛端
+     * Send recognized content to glasses
      */
     private fun sendTtsFeedback(feedbackText: String) {
 //            val status = CxrApi.getInstance().send(0, feedbackText, false)
         val status = CxrApi.getInstance().sendGlobalMsgContent(0, feedbackText, false)
         if (status != ValueUtil.CxrStatus.REQUEST_SUCCEED) {
-            LogUtils.e("TTS反馈发送失败，状态：$status")
+            LogUtils.e("TTS feedback failed to send, status: $status")
         }
     }
 
     val cameraSize = Size(1280, 720)
 
     /**
-     * AI拍照返回
+     * AI photo callback
      *
-     * 因为眼镜端的相机是旋转90度的，返回的宽高是相反的
-     * 如果你想要一个720*1280的图片，那么这里size的宽高应该为1280*720
-     * quality 拍照质量，范围1-100
+     * Because the glasses camera is rotated 90 degrees, the returned width and height are swapped.
+     * If you want a 720x1280 image, set size width/height to 1280x720 here.
+     * quality: photo quality, range 1-100
      */
     fun takePhotoByte(size: Size) {
         aiOpenCamera(size.width, size.height, 90).let {
@@ -187,11 +187,11 @@ class HomeVm(val appContext: Application) : AndroidViewModel(appContext) {
     }
 
     /**
-     * 写入核验记录
-     * 图片保存到本地
+     * Write verification record
+     * Save image locally
      */
     fun writeVerifyRecord(img: Bitmap) {
-        // 保存图片名称
+        // Save image name
         TimeUtils.getNowString()
         val imagPath =
             AppInternalFileUtil.createRecordFile("record_${AppTimeUtils.getCurrentTime()}.png")
@@ -206,7 +206,7 @@ class HomeVm(val appContext: Application) : AndroidViewModel(appContext) {
     }
 
     /**
-     * 保存更新记录，更新记录
+     * Save update record
      */
     fun writeUpdateRecord(recordModel: GlassesRecordModel) {
         MainScope().launch {
@@ -258,7 +258,7 @@ class HomeVm(val appContext: Application) : AndroidViewModel(appContext) {
     val pageSize = 20
 
     /**
-     * 分页查询数据
+     * Paginated data query
      */
     fun queryData(pageNum: Int) {
         Single.just(pageNum).map {
