@@ -6,4 +6,5 @@
     <string name="device_connected">Connected</string>
     <string name="go_pair_up">Pair</string>
     <string name="go_connect">Connect</string>
+    <string name="operation_log_header">Operation Log:\n</string>
 </resources>

@@ -97,7 +97,7 @@ abstract class BasePermissionActivity<T : ViewDataBinding>(layoutId: Int) :
                     if (alertDialog != null && alertDialog!!.isShowing) {
                         return
                     }
-                    alertDialog = AlertDialog.Builder(this).setTitle("System prompt")
+                    alertDialog = AlertDialog.Builder(this).setTitle("Permission denied")
                         .setMessage("Permission denied. Please grant permissions in settings.")
                         .setPositiveButton("OK") { dialog, which -> // OK button click handler
                             // Open permission settings page
@@ -105,7 +105,7 @@ abstract class BasePermissionActivity<T : ViewDataBinding>(layoutId: Int) :
                             val uri = Uri.fromParts("package", packageName, null)
                             intent.data = uri
                             startActivity(intent)
-                        }.setNegativeButton("") { dialog, which -> // OK button click handler
+                        }.setNegativeButton("") { dialog, which -> // Cancel button click handler
                             alertDialog?.dismiss()
                             alertDialog = null
                         }.show()

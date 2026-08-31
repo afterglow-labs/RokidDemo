@@ -90,7 +90,7 @@ class DeviceMonitorService : Service() {
 
     override fun onDestroy() {
         super.onDestroy()
-        // Register EventBus to receive events
+        // Unregister EventBus
         if (EventBus.getDefault().isRegistered(this)) {
             EventBus.getDefault().unregister(this)
         }

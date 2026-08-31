@@ -15,7 +15,7 @@ class MyOpenHelper(context: Context?, name: String?) : OpenHelper(context, name)
 
     override fun onUpgrade(db: Database?, oldVersion: Int, newVersion: Int) {
         super.onUpgrade(db, oldVersion, newVersion)
-        LogUtils.d("MyOpenHelperonUpgrademethod called", oldVersion, newVersion)
+        LogUtils.d("MyOpenHelper onUpgrade method called", oldVersion, newVersion)
         MigrationHelper.migrate(
             db,
             object : MigrationHelper.ReCreateAllTableListener {

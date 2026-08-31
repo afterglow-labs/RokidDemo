@@ -139,9 +139,9 @@ class TestFragment : BaseQMUIFragment<FragmentTestBinding>(R.layout.fragment_tes
                 ToastUtils.showShort("Please enter the package name to uninstall")
                 return@setOnClickListener
             }
-            logResult("Trying to start uninstall:  $packageName")
+            logResult("Trying to start uninstall: $packageName")
             val status = CxrUtil.uninstallApk(packageName, apkStatusCallback)
-            logResult("Uninstall start result (sync):  $status")
+            logResult("Uninstall start result (sync): $status")
         }
 
         // 3. Open App
@@ -153,9 +153,9 @@ class TestFragment : BaseQMUIFragment<FragmentTestBinding>(R.layout.fragment_tes
                 return@setOnClickListener
             }
             val appInfo = RKAppInfo(packageName, activity)
-            logResult("Trying to open app:  $packageName")
+            logResult("Trying to open app: $packageName")
             val status = CxrUtil.openApp(appInfo, apkStatusCallback)
-            logResult("Open app result (sync):  $status")
+            logResult("Open app result (sync): $status")
         }
 
         btnTakePhotoGlobal.setOnClickListener {
@@ -198,16 +198,22 @@ class TestFragment : BaseQMUIFragment<FragmentTestBinding>(R.layout.fragment_tes
 
     // Wrapper for Rokid SDK upload call
     private fun startUploadApkAction(apkPath: String) {
-        logResult("Starting Rokid SDK upload/install:  $apkPath")
+        logResult("Starting Rokid SDK upload/install: $apkPath")
         val result = CxrUtil.startUploadApk(apkPath, apkStatusCallback)
-        logResult("Upload start result (sync):  $result")
+        logResult("Upload start result (sync): $result")
     }
 
     // Internal log output method, updates TextView
     private fun logResult(message: String) {
         ThreadUtils.runOnUiThread {
+            val logHeader = getString(R.string.operation_log_header)
             val currentText = binding.tvResultLog.text.toString()
-            val newLog = "Operation Log:\n> $message\n" + currentText.substringAfter("Operation Log:\n")
+            val existingLogs = if (currentText.startsWith(logHeader)) {
+                currentText.removePrefix(logHeader)
+            } else {
+                currentText
+            }
+            val newLog = "$logHeader> $message\n$existingLogs"
             binding.tvResultLog.text = newLog
             LogUtils.d(TAG, message)
         }

@@ -126,7 +126,7 @@ object CxrUtil {
                 LogUtils.e(TAG, "onFailed: $p0")
                 val errorMsg = when (p0) {
                     ValueUtil.CxrBluetoothErrorCode.PARAM_INVALID -> "Invalid parameter"
-                    ValueUtil.CxrBluetoothErrorCode.BLE_CONNECT_FAILED -> "BLEConnection failed"
+                    ValueUtil.CxrBluetoothErrorCode.BLE_CONNECT_FAILED -> "BLE connection failed"
                     ValueUtil.CxrBluetoothErrorCode.SOCKET_CONNECT_FAILED -> "Socket connection failed"
                     ValueUtil.CxrBluetoothErrorCode.UNKNOWN -> "Unknown error"
                     else -> "Unknown error"

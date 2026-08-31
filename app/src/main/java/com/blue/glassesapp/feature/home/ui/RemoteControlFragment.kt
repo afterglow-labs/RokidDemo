@@ -154,12 +154,12 @@ class RemoteControlFragment :
             }
 
             R.id.mIbKeyboardPower -> {
-                QMUIDialog.MessageDialogBuilder(requireActivity()).setTitle("Notice")
+                QMUIDialog.MessageDialogBuilder(requireActivity()).setTitle("Confirmation")
                     .setMessage("Are you sure you want to power off?").addAction(
                         QMUIDialogAction(
                             "Cancel"
                         ) { dialog, p1 -> dialog?.dismiss() })
-                    .addAction(QMUIDialogAction("Cancel") { dialog, p1 ->
+                    .addAction(QMUIDialogAction("Power Off") { dialog, p1 ->
                         CxrApi.getInstance().notifyGlassShutdown()
                         dialog?.dismiss()
                     }).show()
