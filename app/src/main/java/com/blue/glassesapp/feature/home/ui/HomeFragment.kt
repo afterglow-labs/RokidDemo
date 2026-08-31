@@ -77,16 +77,16 @@ class HomeFragment : BaseQMUIFragment<FragmentHomeBinding>(R.layout.fragment_hom
     }
 
     fun FragmentHomeBinding.initTopBar() {
-        topBar.addLeftTextButton("主页", QMUIViewHelper.generateViewId()).apply {
+        topBar.addLeftTextButton("Home", QMUIViewHelper.generateViewId()).apply {
             setTextColor(resources.getColor(R.color.black))
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 24f)
-            // 设置字体加粗
+            // Set bold text
             setTypeface(Typeface.DEFAULT_BOLD, Typeface.BOLD)
             setTextColor(resources.getColorStateList(R.color.text_primary, null))
         }
 
 
-        topBar.addRightTextButton("添加", QMUIViewHelper.generateViewId()).apply {
+        topBar.addRightTextButton("Add", QMUIViewHelper.generateViewId()).apply {
             setTextColor(resources.getColor(R.color.text_primary))
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 18f)
         }.setOnClickListener {

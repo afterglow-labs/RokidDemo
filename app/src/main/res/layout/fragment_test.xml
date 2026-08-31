@@ -50,7 +50,7 @@
                 android:id="@+id/tv_package_name"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="包名:"
+                android:text="Package name:"
                 android:textColor="@android:color/black"
                 android:textSize="16sp"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -63,7 +63,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:background="@android:color/white"
-                android:hint="输入包名 (用于卸载/打开)"
+                android:hint="Enter package name (for uninstall/open)"
                 android:padding="8dp"
                 android:text="com.example.advancedsettingsmanager" />
         </LinearLayout>
@@ -91,7 +91,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:background="@android:color/white"
-                android:hint="Activity名称"
+                android:hint="Activity name"
                 android:padding="8dp"
                 android:text="com.example.advancedsettingsmanager.MainActivity"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -115,7 +115,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
                 android:padding="10dp"
-                android:text="初始化WIFI P2P"
+                android:text="Initialize Wi-Fi P2P"
                 app:layout_constraintHorizontal_weight="1" />
 
             <com.qmuiteam.qmui.widget.roundwidget.QMUIRoundButton
@@ -124,7 +124,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
                 android:padding="10dp"
-                android:text="初始化WIFI P2P"
+                android:text="Initialize Wi-Fi P2P"
                 android:textColor="@color/qmui_config_color_red"
                 app:layout_constraintHorizontal_weight="1" />
 
@@ -134,7 +134,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
                 android:padding="10dp"
-                android:text="选择文件并上传/安装"
+                android:text="Select file and upload/install"
                 app:layout_constraintHorizontal_weight="1" />
 
             <com.qmuiteam.qmui.widget.roundwidget.QMUIRoundButton
@@ -143,7 +143,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
                 android:padding="10dp"
-                android:text="卸载 APP"
+                android:text="Uninstall App"
                 app:layout_constraintEnd_toStartOf="@id/btn_open_app"
                 app:layout_constraintHorizontal_weight="1"
                 app:layout_constraintStart_toEndOf="@id/btn_upload_apk"
@@ -156,7 +156,7 @@
                 android:layout_marginVertical="10dp"
                 android:layout_marginTop="10dp"
                 android:padding="10dp"
-                android:text="打开 APP"
+                android:text="Open App"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintHorizontal_weight="1"
                 app:layout_constraintStart_toEndOf="@id/btn_uninstall_apk"
@@ -169,7 +169,7 @@
                 android:layout_marginVertical="10dp"
                 android:layout_marginTop="10dp"
                 android:padding="10dp"
-                android:text="拍照 takeGlassPhotoGlobal"
+                android:text="Take Photo (takeGlassPhotoGlobal)"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintHorizontal_weight="1"
                 app:layout_constraintStart_toEndOf="@id/btn_uninstall_apk"
@@ -185,7 +185,7 @@
             android:background="#EFEFEF"
             android:padding="8dp"
             android:scrollbars="vertical"
-            android:text="操作日志:\n"
+            android:text="Operation Log:\n"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"

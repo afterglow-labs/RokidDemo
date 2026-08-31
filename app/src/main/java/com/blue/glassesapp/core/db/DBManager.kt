@@ -13,7 +13,7 @@ object DBManager {
     private var database: Database? = null
 
     /**
-     * 初始化数据库，只需在 Application 中调用一次
+     * Initialize the database; call only once in Application.
      */
     @Synchronized
     fun init(context: Context) {
@@ -27,14 +27,14 @@ object DBManager {
 
 
     /**
-     * 获取 DaoSession
+     * Get DaoSession
      */
     fun getDaoSession(): DaoSession {
         return daoSession ?: throw IllegalStateException("DBManager not initialized")
     }
 
     /**
-     * 获取指定 Dao
+     * Get specified Dao
      */
     fun <T> getDao(daoClass: Class<T>): T {
         return getDaoSession().javaClass.getMethod("get${daoClass.simpleName}")
@@ -42,21 +42,21 @@ object DBManager {
     }
 
     /**
-     * 清空缓存
+     * Clear cache
      */
     fun clear() {
         daoSession?.clear()
     }
 
     /**
-     * 写入眼镜请求记录数据
+     * Insert glasses request record data
      */
     fun writeGlassesRequestRecord(record: GlassesRecordModel) {
         getDao(GlassesRecordModelDao::class.java).insert(record)
     }
 
     /**
-     * 关闭数据库
+     * Close database
      */
     fun close() {
         daoSession?.clear()
@@ -67,7 +67,7 @@ object DBManager {
 
 
     /**
-     * 分页查询眼镜请求记录数据
+     * Query glasses request record data by page
      */
     fun queryGlassesRequestRecord(page: Int, pageSize: Int): List<GlassesRecordModel> {
         return getDao(GlassesRecordModelDao::class.java).queryBuilder()

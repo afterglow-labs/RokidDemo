@@ -150,7 +150,7 @@
             app:layout_constraintRight_toRightOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/mTvTips">
 
-            <!-- 第一行 -->
+            <!-- First row -->
             <View
                 android:layout_width="0dp"
                 android:layout_height="0dp"
@@ -174,7 +174,7 @@
                 android:layout_row="0"
                 android:layout_column="2" />
 
-            <!-- 第二行 -->
+            <!-- Second row -->
 
             <com.qmuiteam.qmui.layout.QMUIButton
                 android:id="@+id/btn_left"
@@ -207,7 +207,7 @@
                 android:text="→"
                 android:textSize="27sp" />
 
-            <!-- 第三行 -->
+            <!-- Third row -->
             <View
                 android:layout_width="0dp"
                 android:layout_height="0dp"

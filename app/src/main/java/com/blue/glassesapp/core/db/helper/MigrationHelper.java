@@ -167,7 +167,7 @@ public class MigrationHelper {
 
 
     /**
-     * 是否强制设置默认值
+     * Whether to force default value
      */
     private static final boolean isForceSetDefaultValue = true;
 
@@ -224,7 +224,7 @@ public class MigrationHelper {
     }
 
     /**
-     * 根据数据类型获取默认值
+     * Get default value by data type
      *
      * @return
      */

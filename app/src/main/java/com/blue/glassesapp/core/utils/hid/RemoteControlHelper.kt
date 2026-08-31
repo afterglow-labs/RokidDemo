@@ -4,13 +4,13 @@ import android.annotation.SuppressLint
 import com.blue.glassesapp.feature.home.model.REMOTE_INPUT_NONE
 
 object RemoteControlHelper {
-    /** 内部统一发送 Report */
+    /** Internal unified report sender */
     @SuppressLint("MissingPermission")
     private fun send(data: ByteArray): Boolean {
         return BluetoothHidManager.sendKeyDown(HidConstants.ID_REMOTE_CONTROL, data)
     }
 
-    /** 按键按下 */
+    /** Key press */
     @SuppressLint("MissingPermission")
     fun sendKeyDown(data: ByteArray): Boolean {
         return send(data)
@@ -18,7 +18,7 @@ object RemoteControlHelper {
 
     /**
      *
-     *  按键抬起（全 0 report）
+     *  Key release (all-zero report)
      *  */
     @SuppressLint("MissingPermission")
     fun sendKeyUp(): Boolean {

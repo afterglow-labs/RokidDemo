@@ -139,10 +139,10 @@ class BluetoothScanActivity :
         when (requestCode) {
             PERMISSION_REQUEST_CODE -> {
                 if (grantResults.isNotEmpty() && grantResults.all { it == PackageManager.PERMISSION_GRANTED }) {
-                    ToastUtils.showShort("权限已授权")
+                    ToastUtils.showShort("Permissions granted")
                 } else {
 
-                    ToastUtils.showShort("请先授权")
+                    ToastUtils.showShort("Please grant permissions first")
                 }
             }
         }
@@ -157,19 +157,19 @@ class BluetoothScanActivity :
 
         // Check if Bluetooth is supported
         if (adapter == null || scanner == null) {
-            ToastUtils.showShort("请先打开蓝牙")
+            ToastUtils.showShort("Please turn on Bluetooth first")
             return
         }
 
         // Check if Bluetooth is enabled
         if (!adapter.isEnabled) {
-            ToastUtils.showShort("请先打开蓝牙")
+            ToastUtils.showShort("Please turn on Bluetooth first")
             return
         }
 
         // Check permissions
         if (!hasPermissions()) {
-            ToastUtils.showShort("请先授权")
+            ToastUtils.showShort("Please grant permissions first")
             return
         }
 
@@ -183,10 +183,10 @@ class BluetoothScanActivity :
             deviceAdapter.clearDevices()
             scanner.startScan(listOf(filter), settings, scanCallback)
             isScanning = true
-            binding.btnScan.text = "停止扫描"
-            ToastUtils.showShort("已开始扫描...")
+            binding.btnScan.text = "Stop Scan"
+            ToastUtils.showShort("Scanning started...")
         } catch (e: SecurityException) {
-            ToastUtils.showShort("请先授权蓝牙扫描")
+            ToastUtils.showShort("Please grant Bluetooth scan permission first")
         }
     }
 
@@ -203,8 +203,8 @@ class BluetoothScanActivity :
             }
         }
         isScanning = false
-        binding.btnScan.text = "开启蓝牙扫描"
-        ToastUtils.showShort("已停止扫描")
+        binding.btnScan.text = "Start Bluetooth Scan"
+        ToastUtils.showShort("Scan stopped")
     }
 
     /**
@@ -248,9 +248,9 @@ class BluetoothScanActivity :
         override fun onScanFailed(errorCode: Int) {
             super.onScanFailed(errorCode)
             runOnUiThread {
-                ToastUtils.showShort("扫描失败 error code: $errorCode")
+                ToastUtils.showShort("Scan failed, error code: $errorCode")
                 isScanning = false
-                binding.btnScan.text = "开启蓝牙扫描"
+                binding.btnScan.text = "Start Bluetooth Scan"
             }
         }
     }
@@ -267,7 +267,7 @@ class BluetoothScanActivity :
         LogUtils.d(TAG, "  Signal strength: ${device.rssi} dBm")
 
         ToastUtils.showShort(
-            "蓝牙设备 \n" + "Name: ${device.name ?: "Unknown"}\n" + "Address: ${device.address}\n" + "Signal strength: ${device.rssi} d"
+            "Bluetooth device\n" + "Name: ${device.name ?: "Unknown"}\n" + "Address: ${device.address}\n" + "Signal strength: ${device.rssi} d"
         )
 
         CxrUtil.initConnectDevice(
@@ -278,33 +278,33 @@ class BluetoothScanActivity :
                     when (state) {
                         BluetoothLinkState.CONNECTING -> {
                             LogUtils.d(TAG, "Bluetooth connecting")
-                            ToastUtils.showShort("蓝牙连接中")
+                            ToastUtils.showShort("Bluetooth connecting")
                         }
 
                         BluetoothLinkState.CONNECTED -> {
                             LogUtils.d(TAG, "Bluetooth connected")
-                            ToastUtils.showShort("蓝牙已连接")
+                            ToastUtils.showShort("Bluetooth connected")
                         }
 
 
                         BluetoothLinkState.DISCONNECTED -> {
                             LogUtils.d(TAG, "Bluetooth disconnected")
-                            ToastUtils.showShort("蓝牙已断开")
+                            ToastUtils.showShort("Bluetooth disconnected")
                         }
 
                         BluetoothLinkState.FAILED -> {
                             LogUtils.d(TAG, "Bluetooth error")
-                            ToastUtils.showShort("蓝牙连接错误：$msg")
+                            ToastUtils.showShort("Bluetooth connection error: $msg")
                         }
 
                         BluetoothLinkState.ON_CONNECTION_INFO -> {
                             LogUtils.d(TAG, "Bluetooth connection info")
-                            ToastUtils.showShort("获取到蓝牙连接信息")
+                            ToastUtils.showShort("Bluetooth connection info received")
                         }
 
                         else -> {
                             LogUtils.d(TAG, "Bluetooth error")
-                            ToastUtils.showShort("蓝牙错误")
+                            ToastUtils.showShort("Bluetooth error")
                         }
                     }
                 }
@@ -313,12 +313,12 @@ class BluetoothScanActivity :
                     when (state) {
                         GlassesLinkState.CONNECTING -> {
                             LogUtils.d(TAG, "Glasses connecting")
-                            ToastUtils.showShort("眼镜连接中")
+                            ToastUtils.showShort("Glasses connecting")
                         }
 
                         GlassesLinkState.CONNECTED -> {
                             LogUtils.d(TAG, "Glasses connected")
-                            ToastUtils.showShort("眼镜已连接,返回主界面")
+                            ToastUtils.showShort("Glasses connected, returning to home screen")
                             MainScope().launch {
                                 delay(1000)
                                 finish()
@@ -327,12 +327,12 @@ class BluetoothScanActivity :
 
                         GlassesLinkState.CONNECT_FAILED -> {
                             LogUtils.d(TAG, "Glasses disconnected")
-                            ToastUtils.showShort("眼镜连接失败：$msg")
+                            ToastUtils.showShort("Glasses connection failed: $msg")
                         }
 
                         else -> {
                             LogUtils.d(TAG, "Glasses error")
-                            ToastUtils.showShort("眼镜错误")
+                            ToastUtils.showShort("Glasses error")
                         }
                     }
                 }

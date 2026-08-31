@@ -13,18 +13,18 @@ import com.blue.glassesapp.common.model.bindmodel.GlassesInfoModel
  */
 object CommonModel {
     /**
-     * 密钥
+     * Secret key
      */
     const val CLIENT_SECRET = "80e26abb-bdda-11f0-961e-043f72fdb9c8"
 
     /**
-     * 眼镜信息
+     * Glasses info
      */
     var glassesInfo: GlassesInfoModel = GlassesInfoModel()
 
 
     /**
-     * 是否播放语音
+     * Whether to play voice
      */
     var useTTS = false
 
@@ -43,7 +43,7 @@ object CommonModel {
     var useCustomView = false
 
     /**
-     * 是否是在蓝牙配对页面
+     * Whether currently on Bluetooth pairing page
      */
     var isInBluetoothPairingPage = false
 

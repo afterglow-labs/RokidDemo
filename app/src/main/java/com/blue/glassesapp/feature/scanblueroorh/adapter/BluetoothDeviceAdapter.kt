@@ -32,7 +32,7 @@ class BluetoothDeviceAdapter(
         holder.addressTextView.text = device.address
         holder.rssiTextView.text = "${device.rssi} dBm"
 
-        // 设置点击监听器
+        // Set click listener
         holder.itemView.setOnClickListener {
             itemClickListener?.invoke(device)
         }
@@ -41,7 +41,7 @@ class BluetoothDeviceAdapter(
     override fun getItemCount(): Int = deviceList.size
 
     fun addDevice(device: BluetoothDevice) {
-        // 检查设备是否已经存在
+        // Check whether device already exists
         if (!deviceList.any { it.address == device.address }) {
             deviceList.add(device)
             notifyItemInserted(deviceList.size - 1)

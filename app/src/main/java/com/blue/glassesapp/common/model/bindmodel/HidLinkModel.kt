@@ -5,13 +5,13 @@ import androidx.databinding.Bindable
 import com.blue.armobile.BR
 
 /**
- * @Description 眼睛信息
+ * @Description Glasses info
  * @Author zxh
  * @Date 2025/11/05
  * @Version 1.0
  */
 class HidLinkModel : BaseObservable() {
-    // HID profile 是否已连接
+    // Whether the HID profile is connected
     var serviceConnected: Boolean = false
         @Bindable get
         set(value) {
@@ -19,7 +19,7 @@ class HidLinkModel : BaseObservable() {
             notifyPropertyChanged(BR.serviceConnected)
         }
 
-    // registerApp 是否成功
+    // Whether registerApp succeeded
     var appRegistered: Boolean = false
         @Bindable get
         set(value) {
@@ -27,7 +27,7 @@ class HidLinkModel : BaseObservable() {
             notifyPropertyChanged(BR.appRegistered)
         }
 
-    // 设备 HID link 是否连上
+    // Whether the device HID link is connected
     var deviceConnected: Boolean = false
         @Bindable get
         set(value) {

@@ -125,11 +125,11 @@ object CxrUtil {
             override fun onFailed(p0: ValueUtil.CxrBluetoothErrorCode?) {
                 LogUtils.e(TAG, "onFailed: $p0")
                 val errorMsg = when (p0) {
-                    ValueUtil.CxrBluetoothErrorCode.PARAM_INVALID -> "参数错误"
-                    ValueUtil.CxrBluetoothErrorCode.BLE_CONNECT_FAILED -> "BLE连接失败"
-                    ValueUtil.CxrBluetoothErrorCode.SOCKET_CONNECT_FAILED -> "Socket连接失败"
-                    ValueUtil.CxrBluetoothErrorCode.UNKNOWN -> "未知错误"
-                    else -> "未知错误"
+                    ValueUtil.CxrBluetoothErrorCode.PARAM_INVALID -> "Invalid parameter"
+                    ValueUtil.CxrBluetoothErrorCode.BLE_CONNECT_FAILED -> "BLEConnection failed"
+                    ValueUtil.CxrBluetoothErrorCode.SOCKET_CONNECT_FAILED -> "Socket connection failed"
+                    ValueUtil.CxrBluetoothErrorCode.UNKNOWN -> "Unknown error"
+                    else -> "Unknown error"
                 }
                 listener.onBluetoothConnect(BluetoothLinkState.FAILED, errorMsg)
             }
@@ -293,11 +293,11 @@ object CxrUtil {
                     LogUtils.e(TAG, "Failed CxrBluetoothErrorCode->$p0")
                     CommonModel.glassesInfo.glassesLinkState = GlassesLinkState.CONNECT_FAILED
                     CommonModel.glassesLinkErrorMsg = when (p0) {
-                        ValueUtil.CxrBluetoothErrorCode.PARAM_INVALID -> "参数错误"
-                        ValueUtil.CxrBluetoothErrorCode.BLE_CONNECT_FAILED -> "蓝牙连接失败"
-                        ValueUtil.CxrBluetoothErrorCode.SOCKET_CONNECT_FAILED -> "Socket连接失败"
-                        ValueUtil.CxrBluetoothErrorCode.UNKNOWN -> "未知错误"
-                        else -> "其他未知错误"
+                        ValueUtil.CxrBluetoothErrorCode.PARAM_INVALID -> "Invalid parameter"
+                        ValueUtil.CxrBluetoothErrorCode.BLE_CONNECT_FAILED -> "Bluetooth connection failed"
+                        ValueUtil.CxrBluetoothErrorCode.SOCKET_CONNECT_FAILED -> "Socket connection failed"
+                        ValueUtil.CxrBluetoothErrorCode.UNKNOWN -> "Unknown error"
+                        else -> "Other unknown error"
                     }
                     action(GlassesLinkState.CONNECT_FAILED)
                 }
@@ -344,7 +344,7 @@ object CxrUtil {
 
 
     /**
-     * 初始化眼睛连接
+     * Initialize glasses connection
      */
     @RequiresPermission(Manifest.permission.BLUETOOTH_CONNECT)
     fun initGlassesLink(appContext: Context, action: (GlassesLinkState) -> Unit) {
@@ -367,7 +367,7 @@ object CxrUtil {
     }
 
     /**
-     * 设置音量
+     * Set volume
      */
     /**
      * Set glasses volume
@@ -399,7 +399,7 @@ object CxrUtil {
     }
 
     /**
-     * 读取raw目录下的.lc 文件
+     * Read the .lc file from the raw directory.
      */
     fun readRawFile(context: Context): ByteArray {
         val inputStream = context.resources.openRawResource(R.raw.a1e15aabfb1e4a88bbaf97e31121a84b)
@@ -409,43 +409,43 @@ object CxrUtil {
 
 
     /**
-     * 启动 APK 上传并安装。
+     * Start APK upload and installation.
      *
-     * @param var1 APK 文件的本地路径 (String Path)。
-     * @return Boolean 返回方法是否成功启动了上传过程 (同步结果)。
+     * @param var1 Local path of the APK file (String path).
+     * @return Boolean indicating whether upload starts successfully (synchronous result).
      */
     fun startUploadApk(var1: String?, var2: ApkStatusCallback?): Boolean {
         if (var1.isNullOrBlank() || !var1.endsWith(".apk", true)) {
-            LogUtils.e(TAG, "无效的 APK 文件路径: $var1")
+            LogUtils.e(TAG, "Invalid APK file path: $var1")
             return false
         }
-        LogUtils.d(TAG, "开始上传并安装 APK: $var1")
-        // 📢 实际代码: 替换为 Rokid SDK 1.0.4 的上传/安装接口调用，并将 var2 作为回调传入。
+        LogUtils.d(TAG, "Start uploading and installing APK: $var1")
+        // 📢 Production code: replace with Rokid SDK 1.0.4 upload/install API and pass var2 as callback.
         // mGlassesCore.installApp(var1, object : RokidInstallCallback { ... })
         return CxrApi.getInstance().startUploadApk(var1, var2)
     }
 
     /**
-     * 卸载应用。
+     * Uninstall app.
      *
-     * @param var1 要卸载应用的包名。
-     * @return CxrStatus? 返回卸载操作的同步状态。
+     * @param var1 Package name of the app to uninstall.
+     * @return CxrStatus? Synchronous uninstall status.
      */
     fun uninstallApk(var1: String?, var2: ApkStatusCallback?): ValueUtil.CxrStatus? {
-        LogUtils.d(TAG, "开始卸载应用: $var1")
-        // 📢 实际代码: 替换为 Rokid SDK 1.0.4 的卸载接口调用。
+        LogUtils.d(TAG, "Start uninstalling app: $var1")
+        // 📢 Production code: replace with Rokid SDK 1.0.4 uninstall API.
         return cxrInstance.uninstallApk(var1, var2)
     }
 
     /**
-     * 打开应用。
+     * Open app.
      *
-     * @param var1 包含应用信息的 RKAppInfo 对象。
-     * @return CxrStatus? 返回打开操作的同步状态。
+     * @param var1 RKAppInfo object containing app information.
+     * @return CxrStatus? Synchronous open status.
      */
     fun openApp(var1: RKAppInfo, var2: ApkStatusCallback): ValueUtil.CxrStatus? {
         val packageName = var1.packageName
-        LogUtils.d(TAG, "开始打开应用: $packageName")
+        LogUtils.d(TAG, "Start opening app: $packageName")
         return CxrApi.getInstance().openApp(var1, var2)
     }
 

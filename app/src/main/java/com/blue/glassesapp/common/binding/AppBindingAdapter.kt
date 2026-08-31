@@ -13,8 +13,8 @@ import com.blue.glassesapp.common.model.GlassesLinkState
  *
  * </pre>
  *
- * <p>创建人: zxh</p>
- * <p>日期: 2025/11/5</p>
+ * <p>Author: zxh</p>
+ * <p>Date: 2025/11/5</p>
  */
 object AppBindingAdapter {
     @JvmStatic
@@ -24,7 +24,7 @@ object AppBindingAdapter {
     }
 
     /**
-     * 设备连接中
+     * Device connecting
      */
     @JvmStatic
     @BindingAdapter("deviceConnecting")
@@ -34,7 +34,7 @@ object AppBindingAdapter {
     }
 
     /**
-     * 设备未配对或者连接失败
+     * Device not paired or connection failed
      */
     @JvmStatic
     @BindingAdapter("deviceNoConnect")
@@ -52,7 +52,7 @@ object AppBindingAdapter {
     }
 
     /**
-     * 设备已连接
+     * Device connected
      */
     @JvmStatic
     @BindingAdapter("deviceConnected")
@@ -61,20 +61,20 @@ object AppBindingAdapter {
     }
 
     /**
-     * 电池电量图片
+     * Battery level image
      */
     @JvmStatic
     @BindingAdapter("charging", "batteryLevelImage")
     fun setBatteryImage(view: TextView, charging: Boolean, level: Int) {
         if (charging) {
-            view.text = "正在充电"
+            view.text = "Charging"
         } else {
-            view.text = "电量:$level %"
+            view.text = "Battery: $level %"
         }
     }
 
     /**
-     * view是否显示
+     * Whether the view is visible
      */
     @JvmStatic
     @BindingAdapter("visible")

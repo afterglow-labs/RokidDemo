@@ -4,7 +4,7 @@ import android.app.Application
 import java.io.File
 
 /**
- * 负责管理文件的工具类
+ * Utility class responsible for file management.
  */
 object AppInternalFileUtil {
     lateinit var context: Application
@@ -12,21 +12,21 @@ object AppInternalFileUtil {
 
     fun init(context: Application) {
         this.context = context
-        // 内部存储记录路径
+        // Internal storage record path
         recordPath = "${AppInternalFileUtil.context.filesDir.absolutePath}/record/"
     }
 
 
     /**
-     * 存储记录文件夹是否存在
+     * Whether the record folder exists
      */
     fun isRecordFileExist(): Boolean {
         return File(recordPath).exists()
     }
 
     /**
-     * 存储记录文件，创建一个文件返回路径
-     * 传入文件名
+     * Create and store a record file, then return its path.
+     * Pass in file name
      */
     fun createRecordFile(fileName: String): String {
         return "${recordPath}$fileName"

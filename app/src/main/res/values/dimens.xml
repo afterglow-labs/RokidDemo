@@ -18,18 +18,18 @@
     <dimen name="home_tab_height">49dp</dimen>
 
     <!-- ListView -->
-    <!-- Helper 系列界面 -->
+    <!-- Helper series UI -->
 
-    <!-- ColorHelper 颜色工具 -->
+    <!-- ColorHelper color tools -->
 
-    <!-- DeviceHelper 设备检测工具 -->
+    <!-- DeviceHelper device detection tools -->
 
-    <!-- DrawableHelper Drawable 工具 -->
+    <!-- DrawableHelper drawable tools -->
 
-    <!-- Span Utils 各种 Span 工具 -->
+    <!-- Span Utils tools -->
 
 
-    <!-- 字体大小 -->
+    <!-- Font sizes -->
     <dimen name="text_body2">14sp</dimen>
     <dimen name="text_caption">12sp</dimen>
 

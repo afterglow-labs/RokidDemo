@@ -26,18 +26,18 @@
 
     <color name="app_color_description">@color/qmui_config_color_gray_5</color>
 
-    <!-- Components 组件 -->
+    <!-- Components -->
 
-    <!-- Helper 系列界面 -->
+    <!-- Helper series UI -->
 
-    <!-- ColorHelper 颜色工具 -->
+    <!-- ColorHelper color tools -->
 
 
-    <!-- 基础文字颜色 -->
+    <!-- Base text colors -->
     <color name="text_primary">#222222</color>
     <color name="text_secondary">#666666</color>
     <color name="text_tertiary">#999999</color>
 
-    <!-- 特殊状态文字 -->
+    <!-- Special state text -->
 
 </resources>

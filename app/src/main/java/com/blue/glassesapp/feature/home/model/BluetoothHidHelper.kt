@@ -16,9 +16,9 @@ import com.blankj.utilcode.util.PermissionUtils
 import java.util.concurrent.Executors
 
 /**
- * 单例版 Bluetooth HID 工具类
- * - 需先调用 init()
- * - 再调用 start() / connect() / sendReport()
+ * Singleton Bluetooth HID utility class
+ * - Call init() first
+ * - Then call start() / connect() / sendReport()
  */
 object BluetoothHidUtil {
 
@@ -42,13 +42,13 @@ object BluetoothHidUtil {
         hidSettings = settings
     }
 
-    /** 启动 HID Profile */
+    /** Start HID profile */
     fun start() {
         val ctx = context ?: return
         adapter?.getProfileProxy(ctx, serviceListener, BluetoothProfile.HID_DEVICE)
     }
 
-    /** 停止 HID Profile */
+    /** Stop HID profile */
     fun stop() {
         bluetoothHidDevice?.let { hid ->
             bluetoothDevice?.let { hid.disconnect(it) }
@@ -96,7 +96,7 @@ object BluetoothHidUtil {
         }
     }
 
-    /** 连接设备 */
+    /** Connect device */
     fun connect(mac: String): Boolean {
         val device = adapter?.getRemoteDevice(mac) ?: return false
         bluetoothDevice = device
@@ -111,18 +111,18 @@ object BluetoothHidUtil {
         return bluetoothHidDevice!!.connect(device)
     }
 
-    /** 断开设备 */
+    /** Disconnect device */
     fun disconnect(): Boolean {
         val hid = bluetoothHidDevice ?: return false
         val dev = bluetoothDevice ?: return false
 
         var ok = hid.disconnect(dev)
-        ok = hid.disconnect(dev) || ok // Pixel 系列可能需要两次
+        ok = hid.disconnect(dev) || ok // Pixel devices may require two attempts
         bluetoothDevice = null
         return ok
     }
 
-    /** 发送 HID Report */
+    /** Send HID report */
     fun sendReport(id: Int, data: ByteArray): Boolean {
         val dev = bluetoothDevice ?: return false
         val hid = bluetoothHidDevice ?: return false
@@ -130,6 +130,6 @@ object BluetoothHidUtil {
         return hid.sendReport(dev, id, data)
     }
 
-    /** ByteArray 转 Hex 字符串 */
+    /** ByteArray to hex string */
     private fun ByteArray.toHexString(): String = joinToString(" ") { "%02X".format(it) }
 }

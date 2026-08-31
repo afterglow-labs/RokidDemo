@@ -8,11 +8,11 @@ import org.greenrobot.greendao.annotation.Generated;
 
 /**
  * <pre>
- *     眼镜交互记录
+ *     Glasses interaction record
  * </pre>
  *
- * <p>创建人: zxh</p>
- * <p>日期: 2025/11/7</p>
+ * <p>Author: zxh</p>
+ * <p>Date: 2025/11/7</p>
  *
  * @author zxh
  */
@@ -22,31 +22,31 @@ public class GlassesRecordModel {
     private Long id;
 
     /**
-     * 数据交互方向。
+     * Data interaction direction.
      * DataDirection
      *
      * @see InteractionDirection
      */
     private String direction;
     /**
-     * 业务类型
+     * Business type
      */
     private String businessType;
     /**
-     * 显示内容
+     * Display content
      */
     private String content;
     /**
-     * 交互内容图片
+     * Interaction content image
      */
     private String contentImg;
 
     /**
-     * 响应或错误说明
+     * Response or error description
      */
     private String message;
     /**
-     * 时间戳
+     * Timestamp
      */
     private long timestamp;
     @Generated(hash = 1863644087)

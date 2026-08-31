@@ -15,16 +15,16 @@
     <uses-permission android:name="android.permission.BLUETOOTH" />
     <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
-    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" /> <!-- 添加粗略位置权限 -->
-    <!-- Android 12 及以上版本需要的新蓝牙权限 -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" /> <!-- Add coarse location permission -->
+    <!-- New Bluetooth permissions required for Android 12+ -->
     <uses-permission
         android:name="android.permission.BLUETOOTH_SCAN"
         android:usesPermissionFlags="neverForLocation"
         tools:targetApi="s" />
-    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" /> <!-- 录音相关权限 -->
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" /> <!-- Microphone-related permission -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
 
-    <uses-permission android:name="android.permission.INTERNET" /> <!-- WiFi相关权限 -->
+    <uses-permission android:name="android.permission.INTERNET" /> <!-- Wi-Fi-related permission -->
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
     <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />

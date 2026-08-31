@@ -20,11 +20,11 @@ import com.rokid.cxr.client.extend.CxrApi
 
 /**
  * <pre>
- * 遥控器页面
+ * Remote page
  * </pre>
  *
- * <p>创建人: zxh</p>
- * <p>日期: 2024/9/18</p>
+ * <p>Author: zxh</p>
+ * <p>Date: 2024/9/18</p>
  */
 class RemoteControlFragment :
     BaseQMUIFragment<FragmentRemoteControlBinding>(R.layout.fragment_remote_control),
@@ -45,7 +45,7 @@ class RemoteControlFragment :
 
         btnToConnect.setOnClickListener {
             if (CommonModel.deviceMacAddress.isNullOrEmpty()) {
-                ToastUtils.showShort("请先连接设备")
+                ToastUtils.showShort("Please connect the device first")
             } else {
                 BluetoothHidManager.initLink(requireActivity(), CommonModel.deviceMacAddress)
             }
@@ -154,12 +154,12 @@ class RemoteControlFragment :
             }
 
             R.id.mIbKeyboardPower -> {
-                QMUIDialog.MessageDialogBuilder(requireActivity()).setTitle("提示")
-                    .setMessage("确定要关机吗？").addAction(
+                QMUIDialog.MessageDialogBuilder(requireActivity()).setTitle("Notice")
+                    .setMessage("Are you sure you want to power off?").addAction(
                         QMUIDialogAction(
-                            "取消"
+                            "Cancel"
                         ) { dialog, p1 -> dialog?.dismiss() })
-                    .addAction(QMUIDialogAction("取消") { dialog, p1 ->
+                    .addAction(QMUIDialogAction("Cancel") { dialog, p1 ->
                         CxrApi.getInstance().notifyGlassShutdown()
                         dialog?.dismiss()
                     }).show()
